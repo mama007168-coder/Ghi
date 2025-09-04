@@ -1,0 +1,23 @@
+name: VPS via GitHub + Tailscale
+on:
+  workflow_dispatch:    # អ្នកចុច run ដោយដៃ
+  schedule:             # អាច schedule ដោយស្វ័យប្រវត្តិ
+    - cron: "0 */6 * * *"   # run រៀងរាល់ 6 ម៉ោង
+
+jobs:
+  vps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Tailscale
+        uses: tailscale/github-action@v2
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+          hostname: gha-vps
+
+      - name: Keep alive
+        run: |
+          echo "Connected to Tailnet..."
+          sleep 21000   # ~6 ម៉ោង (max)
